@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skyline University - 3D Campus</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav id="navbar">
+    <div class="logo">Skyline University</div>
+    <ul class="nav-links">
+      <li><a href="#" data-page="home">Home</a></li>
+      <li><a href="#" data-page="campus">3D Campus</a></li>
+      <li><a href="#" data-page="admission">Admission</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <section id="home-page" class="page active">
+    <div class="hero">
+      <h1>Welcome to Skyline University</h1>
+      <p>Explore our campus like never before — in stunning 3D.</p>
+      <button id="explore-btn">Explore Campus</button>
+    </div>
+  </section>
+
+  <!-- 3D CAMPUS PAGE -->
+  <section id="campus-page" class="page">
+    <div id="canvas-container">
+      <canvas id="three-canvas"></canvas>
+    </div>
+
+    <!-- Filter controls -->
+    <div id="filter-panel">
+      <h3>Filter by Program</h3>
+      <select id="program-filter">
+        <option value="all">All Programs</option>
+        <option value="Computer Science">Computer Science</option>
+        <option value="Engineering">Engineering</option>
+        <option value="Business">Business</option>
+      </select>
+      <button id="tour-btn">Start Virtual Tour</button>
+    </div>
+
+    <!-- Building info panel (hidden until a building is clicked) -->
+    <div id="building-info-panel" class="hidden">
+      <button id="close-panel">✕</button>
+      <h2 id="info-name">Building Name</h2>
+      <p id="info-department">Department</p>
+      <p id="info-description">Description text here.</p>
+      <ul id="info-programs"></ul>
+      <button id="view-details-btn">View Full Details</button>
+      <button id="apply-btn">Apply Now</button>
+    </div>
+  </section>
+
+  <!-- DEPARTMENT DETAIL PAGE -->
+  <section id="department-page" class="page">
+    <div class="department-content">
+      <h1 id="dept-title">Department Name</h1>
+      <img id="dept-image" src="" alt="Department image">
+      <p id="dept-description">Full department description goes here.</p>
+      <h3>Programs Offered</h3>
+      <ul id="dept-programs"></ul>
+      <button id="dept-apply-btn">Apply to this Department</button>
+    </div>
+  </section>
+
+  <!-- ADMISSION PAGE -->
+  <section id="admission-page" class="page">
+    <div class="admission-content">
+      <h1>Admission Form</h1>
+      <form id="admission-form">
+        <label for="full-name">Full Name</label>
+        <input type="text" id="full-name" name="full-name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="department-select">Department</label>
+        <select id="department-select" name="department">
+          <option value="">-- Select Department --</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Engineering">Engineering</option>
+          <option value="Business">Business</option>
+        </select>
+
+        <label for="message">Message (optional)</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+
+        <button type="submit">Submit Application</button>
+      </form>
+      <p id="form-success" class="hidden">Application submitted successfully!</p>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
